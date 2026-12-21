@@ -7,6 +7,8 @@ import {
   WIREFRAME_IMAGE_URL_BASE,
   WIREFRAMES_DATA,
 } from "../i18n/wireframes.js";
+import MobileWireframes from "../components/MobileWireframes.jsx";
+import { MOBILE_TOTAL_VERIFIED_FILES } from "../i18n/mobileWireframes.js";
 
 import opticsBackdropImg from "../assets/images/bg_optics_macro_1797872437613.jpg";
 
@@ -420,6 +422,10 @@ function WireframeVisual({ item, data, onZoom }) {
 export default function Wireframes() {
   const { lang, t, user } = useApp();
   const data = WIREFRAMES_DATA[lang];
+  const [platform, setPlatform] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get("platform") === "mobile" ? "mobile" : "desktop";
+  });
   const [filter, setFilter] = useState("all");
   const [selectedId, setSelectedId] = useState(() => {
     const params = new URLSearchParams(window.location.search);
@@ -430,9 +436,18 @@ export default function Wireframes() {
   const [zoomed, setZoomed] = useState(null);
   const start = user ? "/account" : "/signup";
 
+  const switchPlatform = (next) => {
+    setPlatform(next);
+    const url = next === "mobile" ? "/wireframes?platform=mobile" : "/wireframes";
+    window.history.replaceState({}, "", url);
+  };
+
   useEffect(() => {
-    document.title = "Wireframes Tutorial V30 · JugnuClip";
-  }, []);
+    document.title =
+      platform === "mobile"
+        ? "Mobile Wireframes (Android) · JugnuClip"
+        : "Wireframes Tutorial V30 · JugnuClip";
+  }, [platform]);
 
   useEffect(() => {
     if (!zoomed) return;
@@ -502,7 +517,35 @@ export default function Wireframes() {
           <div className="section-kicker">{data.kicker}</div>
           <h1>{data.title}</h1>
           <p className="lead cinema-lead">{data.sub}</p>
-          <p className="mono muted" style={{ fontSize: 12.5 }}>{data.updated}</p>
+          <div className="mwf-platform-switch" role="tablist" aria-label="Wireframe platform">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={platform === "desktop"}
+              className={platform === "desktop" ? "active" : ""}
+              onClick={() => switchPlatform("desktop")}
+            >
+              <span>Desktop Pro</span>
+              <small className="mono">V30 · 23 Steps</small>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={platform === "mobile"}
+              className={platform === "mobile" ? "active" : ""}
+              onClick={() => switchPlatform("mobile")}
+            >
+              <span>Mobile App (Android)</span>
+              <small className="mono">8 Specs · {MOBILE_TOTAL_VERIFIED_FILES} PNGs</small>
+            </button>
+          </div>
+          <p className="mono muted" style={{ fontSize: 12.5, marginTop: 14 }}>
+            {platform === "mobile"
+              ? (lang === "hi"
+                  ? "9 मोबाइल स्पेसिफिकेशन PDFs · Overlay V3 (V2 से नया) · Sound PDF पेंडिंग"
+                  : "9 Mobile Spec PDFs · Overlay V3 supersedes V2 · Sound menu PDF pending")
+              : data.updated}
+          </p>
         </div>
       </section>
 
@@ -510,7 +553,15 @@ export default function Wireframes() {
       <section className="specs-band">
         <div className="container">
           <div className="specs-strip">
-            {data.stats.map((st) => (
+            {(platform === "mobile"
+              ? [
+                  { value: "9 PDFs", label: lang === "hi" ? "पढ़े गए मोबाइल डॉक्स" : "Mobile Specs Read" },
+                  { value: `${MOBILE_TOTAL_VERIFIED_FILES}`, label: lang === "hi" ? "वेरिफ़ाइड PNG नाम" : "Verified PNG Filenames" },
+                  { value: "42 + 43", label: lang === "hi" ? "Final UI + वायरफ़्रेम" : "Final UI + Wireframes" },
+                  { value: "V3 / V2", label: lang === "hi" ? "Overlay V3 · Empty V2" : "Overlay V3 · Empty V2" },
+                ]
+              : data.stats
+            ).map((st) => (
               <div className="spec-cell" key={st.label}>
                 <div className="spec-val" style={{ color: "var(--accent)" }}>{st.value}</div>
                 <div className="spec-label">{st.label}</div>
@@ -520,6 +571,10 @@ export default function Wireframes() {
         </div>
       </section>
 
+      {platform === "mobile" ? (
+        <MobileWireframes lang={lang} onZoom={setZoomed} />
+      ) : (
+        <>
       {/* Dedicated Image Folder Setup Band */}
       <section className="wf-folder-band">
         <div className="container">
@@ -828,6 +883,8 @@ export default function Wireframes() {
           )}
         </div>
       </section>
+        </>
+      )}
 
       {/* Closing CTA */}
       <section className="cta-band">
