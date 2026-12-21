@@ -18,9 +18,32 @@ import AdminEditorLogs from "./pages/AdminEditorLogs.jsx";
 import AdminTestDocs from "./pages/AdminTestDocs.jsx";
 import Legal from "./pages/Legal.jsx";
 import DeleteAccount from "./pages/DeleteAccount.jsx";
+import Features from "./pages/Features.jsx";
+import Platforms from "./pages/Platforms.jsx";
+import Faq from "./pages/Faq.jsx";
+import Wireframes from "./pages/Wireframes.jsx";
 
-const PAGES = { "/": Home, "/login": Login, "/signup": Signup, "/account": Account, "/forgot": Forgot, "/reset": Reset, "/admin": AdminDashboard, "/admin/bugs": AdminBugs, "/admin/editor-logs": AdminEditorLogs, "/admin/test-docs": AdminTestDocs, "/admin/ads": AdminAds, "/admin/login": AdminLogin,
-  "/privacy": () => <Legal page="privacy" />, "/terms": () => <Legal page="terms" />, "/delete-account": DeleteAccount };
+const PAGES = {
+  "/": Home,
+  "/features": Features,
+  "/platforms": Platforms,
+  "/wireframes": Wireframes,
+  "/faq": Faq,
+  "/login": Login,
+  "/signup": Signup,
+  "/account": Account,
+  "/forgot": Forgot,
+  "/reset": Reset,
+  "/admin": AdminDashboard,
+  "/admin/bugs": AdminBugs,
+  "/admin/editor-logs": AdminEditorLogs,
+  "/admin/test-docs": AdminTestDocs,
+  "/admin/ads": AdminAds,
+  "/admin/login": AdminLogin,
+  "/privacy": () => <Legal page="privacy" />,
+  "/terms": () => <Legal page="terms" />,
+  "/delete-account": DeleteAccount,
+};
 
 function Pages() {
   const { path } = useRouter();
