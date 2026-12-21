@@ -4,8 +4,8 @@ import { useApp } from "../components/AppContext.jsx";
 import { PAGES_COPY } from "../i18n/pages.js";
 import BeforeAfter from "../components/BeforeAfter.jsx";
 import FaqAccordion from "../components/FaqAccordion.jsx";
+import HeroSlider from "../components/HeroSlider.jsx";
 
-import heroBackdropImg from "../assets/images/bg_hero_projection_1797872437478.jpg";
 import opticsBackdropImg from "../assets/images/bg_optics_macro_1797872437613.jpg";
 import glassBackdropImg from "../assets/images/bg_studio_glass_1797872439904.jpg";
 
@@ -14,8 +14,6 @@ import mobileHandImg from "../assets/images/mobile_creator_hand_1797872123349.jp
 import templeReelImg from "../assets/images/reel_portrait_temple_1797872123296.jpg";
 import cityReelImg from "../assets/images/reel_portrait_city_1797872123106.jpg";
 import hostReelImg from "../assets/images/reel_portrait_studio_1797872123614.jpg";
-
-const REEL_IMAGES = [templeReelImg, cityReelImg, hostReelImg];
 
 function MediaFrame({ src, alt, className, fallbackTitle }) {
   const [failed, setFailed] = useState(false);
@@ -97,42 +95,8 @@ export default function Home() {
 
   return (
     <main className="page-enter">
-      {/* 1. Full-Bleed Projection Room Hero */}
-      <section className="cinema-hero">
-        <div className="cinema-bg" aria-hidden="true">
-          <img src={heroBackdropImg} alt="" className="cinema-bg-img drift-hero" referrerPolicy="no-referrer" />
-          <div className="cinema-scrim hero-scrim" />
-          <div className="film-grain" />
-        </div>
-
-        <div className="container cinema-hero-in">
-          <div className="cinema-hero-copy">
-            <div className="hero-meta hero-enter" style={{ animationDelay: "40ms" }}>{t.heroMeta}</div>
-            <h1 className="cinema-title hero-enter" style={{ animationDelay: "120ms" }}>{t.heroTitle}</h1>
-            <p className="lead cinema-lead hero-enter" style={{ animationDelay: "200ms" }}>{t.heroText}</p>
-            <div className="hero-cta hero-enter" style={{ animationDelay: "280ms" }}>
-              <Link to={start} className="btn btn-primary btn-lg">{t.heroCta}</Link>
-              <Link to="/features" className="link-quiet">{t.navFeatures}</Link>
-            </div>
-          </div>
-
-          <div className="reel-stack hero-enter" style={{ animationDelay: "240ms" }} aria-label="Featured creator reel frames">
-            {s.scenes.map((sc, idx) => (
-              <figure key={sc.id} className={`stack-card stack-${idx}`}>
-                <MediaFrame src={REEL_IMAGES[idx]} alt={sc.title} fallbackTitle={sc.title} />
-                <figcaption className="stack-caption">
-                  <strong>{sc.title}</strong>
-                  <span className="mono">{`00:0${(idx + 1) * 6}:00`}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-
-        <div className="beam-rail" aria-hidden="true">
-          <span className="beam-sweep" />
-        </div>
-      </section>
+      {/* 1. Full-Bleed Animated Modern Hero Slider */}
+      <HeroSlider lang={lang} t={t} start={start} scenes={s.scenes} />
 
       {/* 2. Key Software Specs Strip */}
       <section className="specs-band" aria-label="Key specifications">
