@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "../components/Router.jsx";
 import { useApp } from "../components/AppContext.jsx";
 import {
+  V30_TIMELINE,
   WIREFRAME_IMAGE_DIR,
   WIREFRAME_IMAGE_URL_BASE,
   WIREFRAMES_DATA,
@@ -137,21 +138,58 @@ function BlueprintPreview({ item }) {
       )}
 
       {layout === "mixer" && (
+        <div className="wf-bp-box">
+          <span className="wf-bp-label">Audio Mixer (-14 LUFS)</span>
+          <div className="wf-bp-faders">
+            <div><i style={{ height: "78%" }} /><span>VO</span></div>
+            <div><i style={{ height: "54%" }} className="cyan" /><span>BGM</span></div>
+            <div><i style={{ height: "42%" }} /><span>SFX</span></div>
+            <div><i style={{ height: "86%" }} /><span>MST</span></div>
+          </div>
+        </div>
+      )}
+
+      {layout === "contextmenu" && (
         <div className="wf-bp-grid-2">
-          <div className="wf-bp-box">
-            <span className="wf-bp-label">Audio Mixer (-14 LUFS)</span>
-            <div className="wf-bp-faders">
-              <div><i style={{ height: "78%" }} /><span>VO</span></div>
-              <div><i style={{ height: "54%" }} className="cyan" /><span>BGM</span></div>
-              <div><i style={{ height: "42%" }} /><span>SFX</span></div>
-              <div><i style={{ height: "86%" }} /><span>MST</span></div>
+          <div className="wf-bp-timeline-box">
+            <div className="wf-bp-timeline">
+              <i style={{ width: "36%" }} /><i style={{ width: "44%" }} className="cyan" /><i style={{ width: "18%" }} />
             </div>
+            <span className="wf-bp-corner">Right-Click Selected Clip</span>
           </div>
           <div className="wf-bp-box">
-            <span className="wf-bp-label">Context &amp; Proxy Polish</span>
-            <div className="wf-bp-bar" /><div className="wf-bp-bar short" />
-            <div className="wf-bp-text mono" style={{ marginTop: 6 }}>Proxy Render: 92%<br />Right-Click: Nest / Unlink</div>
+            <span className="wf-bp-label">Context Menu</span>
+            <div className="wf-bp-qrow"><span>Cut / Split</span><span className="mono">⌘B</span></div>
+            <div className="wf-bp-qrow"><span>Unlink Audio</span><span className="mono">⌘U</span></div>
+            <div className="wf-bp-qrow"><b style={{ color: "var(--accent)" }}>Nest Sequence</b><span className="mono">⌥G</span></div>
+            <div className="wf-bp-qrow"><span>Replace Media</span><span className="mono">⌘R</span></div>
           </div>
+        </div>
+      )}
+
+      {layout === "errorpopup" && (
+        <div className="wf-bp-blank-center" style={{ borderColor: "var(--accent)" }}>
+          <span className="wf-bp-label" style={{ color: "var(--accent)" }}>Warning · Offline Media Detected</span>
+          <div className="wf-bp-text">Clip <span className="mono">BROLL_04.mov</span> was moved or Sync-Lock drifted.</div>
+          <div className="wf-bp-chips" style={{ justifyContent: "center" }}>
+            <b>Relink Media</b><span>Undo Safely</span><span>Ignore</span>
+          </div>
+        </div>
+      )}
+
+      {layout === "proxyrender" && (
+        <div className="wf-bp-stack">
+          <div className="wf-bp-qrow"><span>Proxy Generation · 4K → 720p</span><b className="mono">86%</b></div>
+          <div className="wf-bp-meter"><i style={{ width: "86%" }} /></div>
+          <div className="wf-bp-qrow"><span>GPU Timeline Cache</span><span className="mono" style={{ color: "var(--cyan)" }}>Healthy · Non-Blocking</span></div>
+        </div>
+      )}
+
+      {layout === "panelpolish" && (
+        <div className="wf-bp-grid-3">
+          <div className="wf-bp-box"><span className="wf-bp-label">Dock (Resizable)</span><div className="wf-bp-bar" /><div className="wf-bp-bar short" /></div>
+          <div className="wf-bp-viewer" style={{ borderColor: "var(--cyan)" }}><span className="wf-bp-corner">↔ Drag Split Rail</span></div>
+          <div className="wf-bp-box" style={{ borderStyle: "dashed", borderColor: "var(--accent)" }}><span className="wf-bp-label">↗ Undock Panel</span><div className="wf-bp-bar short" /></div>
         </div>
       )}
 
@@ -388,11 +426,12 @@ export default function Wireframes() {
     return params.get("step") || "01";
   });
   const [showGuideTable, setShowGuideTable] = useState(false);
+  const [showTimeline, setShowTimeline] = useState(false);
   const [zoomed, setZoomed] = useState(null);
   const start = user ? "/account" : "/signup";
 
   useEffect(() => {
-    document.title = "Wireframes Tutorial V26 · JugnuClip";
+    document.title = "Wireframes Tutorial V30 · JugnuClip";
   }, []);
 
   useEffect(() => {
@@ -729,7 +768,7 @@ export default function Wireframes() {
                 <h3>{data.phase1Title}</h3>
                 <p>{data.phase1Body}</p>
               </div>
-              <div className="bento-foot">41 saved wireframes</div>
+              <div className="bento-foot">41 wireframes (Count Verified · No Individual Filenames in V27)</div>
             </article>
             <article className="bento-card">
               <div>
@@ -739,9 +778,54 @@ export default function Wireframes() {
                   {data.phase2Items.map((it) => <li key={it}>{it}</li>)}
                 </ul>
               </div>
-              <div className="bento-foot">10 saved wireframes · V22 Final</div>
+              <div className="bento-foot">10 verified filenames · V30 Audit</div>
             </article>
           </div>
+
+          <div style={{ marginTop: 28 }}>
+            <button
+              type="button"
+              className="btn btn-subtle btn-sm"
+              onClick={() => setShowTimeline((v) => !v)}
+            >
+              {showTimeline
+                ? (lang === "hi" ? "V30 वर्ज़न टाइमलाइन छुपाएँ" : "Hide V30 Version Timeline")
+                : (lang === "hi" ? "V30 वर्ज़न टाइमलाइन देखें (Locked v1.0 – V29)" : "Show V30 Version Timeline (Locked v1.0 – V29)")}
+            </button>
+          </div>
+
+          {showTimeline && (
+            <div className="wf-guide-table-wrap panel-in">
+              <div className="wf-guide-head">
+                <h3>{lang === "hi" ? "V30 क्रोनोलॉजिकल वर्ज़न टाइमलाइन (29 डॉक्स)" : "V30 Chronological Version Timeline (29 Docs)"}</h3>
+                <p className="muted">
+                  {lang === "hi"
+                    ? "यह मैपिंग समय-आधारित (chronological) है। V8 (6:32 PM बैच) की 10 में से 8 बीच की IDs V30 PDF में संक्षिप्त (...) हैं।"
+                    : "Mapping is time-based (chronological). Note: 8 middle IDs of the 10-file V8 (6:32 PM) batch are truncated (...) in the V30 PDF."}
+                </p>
+              </div>
+              <div className="table-wrap">
+                <table className="users wf-dir-table">
+                  <thead>
+                    <tr>
+                      <th>Version</th>
+                      <th>Time</th>
+                      <th>{lang === "hi" ? "मैचिंग इमेज IDs / स्थिति" : "Matching Image IDs / Milestone"}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {V30_TIMELINE.map((row) => (
+                      <tr key={row.ver}>
+                        <td data-label="Version" className="mono" style={{ color: "var(--accent)", whiteSpace: "nowrap" }}>{row.ver}</td>
+                        <td data-label="Time" className="mono muted" style={{ whiteSpace: "nowrap" }}>{row.time}</td>
+                        <td data-label="Matching" className="mono wf-dir-file">{row.window}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
