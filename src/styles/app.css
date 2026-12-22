@@ -37,8 +37,8 @@
   --danger-solid: #dc2626;
   --danger-solid-hover: #ef4444;
 
-  --font-display: "Bricolage Grotesque", "Noto Sans Devanagari", system-ui, sans-serif;
-  --font-body: "DM Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-body: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --radius-sm: 6px;
@@ -58,9 +58,9 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 15.5px;
-  line-height: 1.6;
-  letter-spacing: 0.008em;
+  font-size: 15px;
+  line-height: 1.62;
+  letter-spacing: -0.006em;
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -76,8 +76,8 @@ a:hover { color: var(--accent-hover); }
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   font-weight: 700;
-  line-height: 1.14;
-  letter-spacing: -0.025em;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
   margin: 0 0 0.45em;
   color: var(--ink);
   text-wrap: balance;
